@@ -235,11 +235,12 @@ function api_trigger_background_refresh(array $endpoints = []): void
         return;
     }
 
+    $phpBin = PHP_BINARY !== '' ? PHP_BINARY : 'php'; // PHP_BINARY is '' under mod_php
     if (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
-        $cmd = 'start /B "" ' . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($script);
+        $cmd = 'start /B "" ' . escapeshellarg($phpBin) . ' ' . escapeshellarg($script);
         @pclose(@popen($cmd, 'r'));
     } else {
-        @exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($script) . ' > /dev/null 2>&1 &');
+        @exec(escapeshellarg($phpBin) . ' ' . escapeshellarg($script) . ' > /dev/null 2>&1 &');
     }
 }
 
