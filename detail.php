@@ -52,6 +52,52 @@ if (!empty($slug) && !empty($blogData22['data'])) {
 </script>
 
     <?php include "includes/head.php" ?>
+    <style>
+        /* Normalize rich-text (WYSIWYG) content: restore lists/tables/links
+           that Tailwind preflight strips, and fix Google-Docs-pasted markup. */
+        .blog-content ul {
+            list-style: disc;
+            padding-left: 2em;
+            margin: 1em 0;
+        }
+        .blog-content ol {
+            list-style: decimal;
+            padding-left: 2em;
+            margin: 1em 0;
+        }
+        .blog-content li {
+            display: list-item;
+            white-space: normal !important;
+        }
+        .blog-content li > p {
+            margin: 0 !important;
+        }
+        .blog-content table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1em 0;
+        }
+        .blog-content td,
+        .blog-content th {
+            border: 1px solid #d1d5db;
+            padding: 8px;
+            vertical-align: top;
+        }
+        .blog-content img {
+            max-width: 100%;
+            height: auto;
+        }
+        .blog-content a {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+        .blog-content blockquote {
+            border-left: 4px solid #d1d5db;
+            padding-left: 1em;
+            margin: 1em 0;
+            color: #4b5563;
+        }
+    </style>
 </head>
 
 <body>
@@ -102,9 +148,9 @@ if (!empty($slug) && !empty($blogData22['data'])) {
                     </h1>
 
                     <!-- MAIN DESCRIPTION -->
-                    <p class="text-[#70747F] text-[20px] mb-10">
+                    <div class="blog-content text-[#70747F] text-[20px] mb-10">
                         <?= $selectedBlog['main_description'] ?>
-                    </p>
+                    </div>
 
                     <!-- BLOG SECTIONS -->
                     <?php foreach ($selectedBlog['blogdetails'] as $detail): ?>
@@ -118,9 +164,9 @@ if (!empty($slug) && !empty($blogData22['data'])) {
                                 <?= htmlspecialchars($detail['title']) ?>
                             </h2>
 
-                            <p class="w-[90%] text-[#70747F] text-[20px] mt-2">
+                            <div class="blog-content w-[90%] text-[#70747F] text-[20px] mt-2">
                                 <?= $detail['description'] ?>
-                            </p>
+                            </div>
 
                         </div>
                     <?php endforeach; ?>
