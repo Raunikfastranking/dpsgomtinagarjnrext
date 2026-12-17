@@ -55,6 +55,37 @@ if (!empty($slug) && !empty($blogData22['data'])) {
     <style>
         /* Normalize rich-text (WYSIWYG) content: restore lists/tables/links
            that Tailwind preflight strips, and fix Google-Docs-pasted markup. */
+        .blog-content h1,
+        .blog-content h2,
+        .blog-content h3,
+        .blog-content h4,
+        .blog-content h5,
+        .blog-content h6 {
+            font-weight: 700;
+            color: #2B3C6B;
+            line-height: 1.35;
+            margin: 0.8em 0 0.4em;
+        }
+        .blog-content h1 { font-size: 1.9em; }
+        .blog-content h2 { font-size: 1.5em; }
+        .blog-content h3 { font-size: 1.25em; }
+        .blog-content h4,
+        .blog-content h5,
+        .blog-content h6 { font-size: 1.1em; }
+        .blog-content strong,
+        .blog-content b {
+            font-weight: 700;
+        }
+        .blog-content em,
+        .blog-content i {
+            font-style: italic;
+        }
+        .blog-content p {
+            margin: 0.5em 0;
+        }
+        .blog-content u {
+            text-decoration: underline;
+        }
         .blog-content ul {
             list-style: disc;
             padding-left: 2em;
