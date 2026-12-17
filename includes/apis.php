@@ -96,6 +96,9 @@ $endpoints = [
     'process_data' => '/accordions/branch/5',
     'faq_data' => '/pages/faq-page-gomtinagar-jnr',
     'facilities_data' => '/pages/facilities-page-gomtinagar-jnr',
+    // Slug "campus-tour" is shared across branches and resolves to branch 4,
+    // so the Jnr page is fetched by its page id instead.
+    'campus_tour_data' => '/pages/id/11522',
     'our_story_data' => '/pages/our-story-page-gomtinagar-jnr',
     'photo_gallery_data' => '/galleries/type/gallery/branch/5',
     'achievement_data' => '/galleries/type/achievements/branch/5',
@@ -191,6 +194,7 @@ $cbse_information_data   = $data['cbse_information_data'];
 $process_data   = $data['process_data'];
 $faq_data = $data['faq_data'];
 $facilities_data = $data['facilities_data'];
+$campus_tour_data = $data['campus_tour_data'];
 $our_story_data = $data['our_story_data'];
 $photo_gallery_data = $data['photo_gallery_data'];
 $achievement_data = $data['achievement_data'];

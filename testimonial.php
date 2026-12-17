@@ -305,21 +305,45 @@ foreach (($testimonial_data['data']['sections'] ?? []) as $section) {
                                             echo "<p>No data available</p>";
                                         } else {
                                             foreach ($videos as $video) {
-                                                $videoUrl = $video["media_url"] ?? '';
+                                                $videoUrl = trim($video["media_url"] ?? '');
                                                 $embedUrl = "";
+                                                $isFile = false;
 
-                                                if (preg_match('/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([^&\?\/]+)/i', $videoUrl, $matches)) {
+                                                // YouTube: watch, share, embed, shorts, live
+                                                if (preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([^&\?\/]+)/i', $videoUrl, $matches)) {
                                                     $embedUrl = 'https://www.youtube.com/embed/' . $matches[1];
                                                 }
+                                                // Instagram: reel, reels, p, tv
+                                                elseif (preg_match('/instagram\.com\/(reel|reels|p|tv)\/([^\/?&#]+)/i', $videoUrl, $matches)) {
+                                                    $embedUrl = 'https://www.instagram.com/' . strtolower($matches[1]) . '/' . $matches[2] . '/embed';
+                                                }
+                                                // Facebook: watch, reel, videos, share, fb.watch
+                                                elseif (preg_match('/(?:facebook\.com|fb\.watch|fb\.com)/i', $videoUrl)) {
+                                                    $embedUrl = 'https://www.facebook.com/plugins/video.php?href=' . urlencode($videoUrl) . '&show_text=false';
+                                                }
+                                                // Vimeo
+                                                elseif (preg_match('/vimeo\.com\/(\d+)/i', $videoUrl, $matches)) {
+                                                    $embedUrl = 'https://player.vimeo.com/video/' . $matches[1];
+                                                }
+                                                // Direct video file
+                                                elseif (preg_match('/\.(mp4|webm|ogv|ogg|mov|m4v)(\?.*)?$/i', $videoUrl)) {
+                                                    $isFile = true;
+                                                }
 
-                                                if ($embedUrl === '') {
+                                                if ($embedUrl === '' && !$isFile) {
                                                     continue;
                                                 }
                                                 ?>
                                                 <li>
                                                     <div class="w-full rounded-2xl shadow-lg sm:p-5 p-2">
-                                                        <iframe class="w-[100%] h-[300px]" src="<?php echo $embedUrl; ?>"
-                                                            allowfullscreen></iframe>
+                                                        <?php if ($isFile) { ?>
+                                                            <video class="w-[100%] h-[300px]" src="<?php echo htmlspecialchars($videoUrl); ?>"
+                                                                controls playsinline></video>
+                                                        <?php } else { ?>
+                                                            <iframe class="w-[100%] h-[300px]" src="<?php echo $embedUrl; ?>"
+                                                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                                                                allowfullscreen></iframe>
+                                                        <?php } ?>
                                                     </div>
                                                 </li>
                                             <?php

@@ -1,4 +1,4 @@
-  <?php foreach ($data['resolved_content']['media'] as $video) {
+  <?php foreach (($data['resolved_content']['media'] ?? []) as $video) {
         $embedUrl = '';
         $videoUrl = $video['media_url'] ?? '';  // <-- get URL from API
 
